@@ -1,0 +1,54 @@
+ssh-keygen -R 192.168.80.130
+#---INSTALL ELASTIC SEARCH
+  sudo dpkg -i elasticsearch-8.16.1-amd64.deb
+  sudo status + restart
+EDIT : /etc/elasticsearch.yml - uncomment clustername, n/w host: 0.0.0.0, cluster.initial_master-1node
+                              - sec section 4 true + uncomment cluster inintal master node
+sudo systemctl daemon-reload
+#---INSTALL LOGSTASH
+#---INSTALL KIBANA
+
+
+
+=====================  WAZUH  =================================
+H/W - RAM 8GB
+PROCESSOR - 4 CPU CORE
+DISK SPACE - 70GB
+
+1. CONFIGURE STATIC IP
+suto ens33
+iface ens33 inet static
+      address 192.168.80.101
+      netmask 255.255.255.0
+      gateway 192.168.80.2
+      network 192.168.80.0
+
+2.  INSTALL DEPENDENCIESdebconf de
+sudo apt-get install -y adduser apt-transport-https ca-certificates cloud-guest-utils coreutils curl debconf debhelper gnupg libcap2-bin lsof procps tar
+
+3. DOWNLOAD 3 .sh
+sudo bash ./wazuh-install.sh --offline-installation -a
+sudo systemctl status wazuh-indexer
+-manager -dashboard
+https://192.168.80.101
+
+#--------------------- CONFIGURE MANAGER --------------
+/var/osses/etc/ossec.conf - log_all + logall_json = yes
+ls -l /var/ossec/logs/archives/logs + json
+
+#-------------------CONFIGURE FILEBEAT
+curl -k -u admin https:..local:9200//_cat/indices?v           ---verify
+nano /etc/filebeat/filebeat.yml
+     -fbeat module - archives enabled : true
+restart filebeat
+verufy
+
+
+=====================================================NEW DEB========================================================
+dir - dl/agent/wazu_agent + dl/sysmon
+/agent/sudo WAZUH_MANAGER='192.168.80.101' WAZUH_AGENT_NAME='Shuhari-Deb-001' dpkg -i wazuh-ag.deb
+
+1. ---ENABLE 
+sudo systemctl daemon-reload
+sudo systemctl wazun-agent
+start + status
