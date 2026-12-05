@@ -1,0 +1,43 @@
+https://share.google/aimode/wWM8h1jgsJfxNpK1t
+
+
+shuhari@debian:~$ sudo tar -O -xvf wazuh-install-files.tar wazuh-install-files/w                                                                                                             azuh-passwords.txt
+[sudo] password for shuhari:
+wazuh-install-files/wazuh-passwords.txt
+# Admin user for the web user interface and Wazuh indexer. Use this user to log                                                                                                              in to Wazuh dashboard
+  indexer_username: 'admin'
+  indexer_password: '?fCiNWx0E3QYGn5O6ig3Mey81foGzQVV'
+
+# Anomaly detection user for the web user interface
+  indexer_username: 'anomalyadmin'
+  indexer_password: 'tI*G.?a.HoYdnW+sIApnx9cmC+gcrOXG'
+
+# Wazuh dashboard user for establishing the connection with Wazuh indexer
+  indexer_username: 'kibanaserver'
+  indexer_password: 'IFAfV51ar9uGV*gO3wftWmA?Y34rFyvE'
+
+# Regular Dashboard user, only has read permissions to all indices and all permi                                                                                                             ssions on the .kibana index
+  indexer_username: 'kibanaro'
+  indexer_password: 'bk4?lOkiictw?kCiYTk20Sw?96kMv94z'
+
+# Filebeat user for CRUD operations on Wazuh indices
+  indexer_username: 'logstash'
+  indexer_password: 'Nf*3img.FOcx.5*4nHWE+bJjCUJTHk8j'
+
+# User with READ access to all indices
+  indexer_username: 'readall'
+  indexer_password: 'bwOLuk0VJz.wT*R.CeB?1S9tz65yhuC.'
+
+# User with permissions to perform snapshot and restore operations
+  indexer_username: 'snapshotrestore'
+  indexer_password: 's+GOSo.OKQW?*0VJe9J6NpQac4HWX3QQ'
+
+# Password for wazuh API user
+  api_username: 'wazuh'
+  api_password: 'vBNKrLjxO7*Gbxs+WRCvJ*qZnzVfZvzT'
+
+# Password for wazuh-wui API user
+  api_username: 'wazuh-wui'
+  api_password: 'FbPEf9*yPoFNj4DCvSyPVqLaMr6rvMuZ'
+
+shuhari@debian:~$
